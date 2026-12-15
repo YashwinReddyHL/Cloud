@@ -2,9 +2,24 @@ from fastapi import FastAPI
 from pydantic import BaseModel,Field,EmailStr
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from app.routes.files import router
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from pathlib import Path
 
 app = FastAPI(title="Cloud Controller",version="0.1.0")
 
+BASE_DIR = Path(__file__).resolve().parent
+
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "static"),
+    name="static"
+)
+
+@app.get("/")
+def dashboard():
+    return FileResponse(BASE_DIR / "templates" / "index.html")
 class UserCreate(BaseModel):
     username:str=Field(min_length=3,max_length=15)
     email:EmailStr
@@ -20,6 +35,8 @@ def create_user(user:UserCreate):
     "username":user.username,
     "email":user.email
     }
+
+app.include_router(router,prefix="/files")
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request,exc):

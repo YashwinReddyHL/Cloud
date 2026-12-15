@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLOUD | Private Cloud Storage</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                CLOUD
+            </div>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">My Files</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2>Dashboard</h2>
+            </header>
+
+            <section class="welcome-section">
+                <h1>Welcome to CLOUD</h1>
+                <p>Your private cloud storage platform.</p>
+            </section>
+
+            <section class="upload-section">
+                <h2>Upload Files</h2>
+
+                <div class="upload-box">
+                    <p>Drag and drop your files here</p>
+                    <p>or</p>
+                    <input type="file" id="fileInput">
+                    <button id="uploadButton">Upload File</button>
+                </div>
+            </section>
+
+            <section class="files-section">
+                <h2>Uploaded Files</h2>
+                <div id="fileList">
+                    <p>No files uploaded yet.</p>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+    
+<script src="/static/js/script.js"></script>
+</body>
+</html>
