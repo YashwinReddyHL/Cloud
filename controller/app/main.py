@@ -6,8 +6,13 @@ from app.routes.files import router
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pathlib import Path
+from app.database.connection import create_files_table
 
 app = FastAPI(title="Cloud Controller",version="0.1.0")
+
+@app.on_event("startup")
+def startup_event():
+    create_files_table()
 
 BASE_DIR = Path(__file__).resolve().parent
 
