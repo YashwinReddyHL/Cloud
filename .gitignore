@@ -9,3 +9,9 @@ agent/storage/*
 # Environment and secrets
 .env
 .env.*
+
+controller/cloud.db
+controller/*.db-shm
+controller/*.db-wal
+agent/storage/*
+!agent/storage/.gitkeep
